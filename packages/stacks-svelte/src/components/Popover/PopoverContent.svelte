@@ -83,11 +83,6 @@
         role || (pstate.tooltip ? "tooltip" : "dialog")
     );
 
-    const onFocusOut = (e: FocusEvent) => {
-        pstate.closeTooltip();
-        pstate.onFocusOut(e);
-    };
-
     $effect(() => {
         pstate.closeOnFocusLeave =
             !pstate.tooltip &&
@@ -110,7 +105,7 @@
     onmouseenter={supportsHover ? pstate.openTooltip : undefined}
     onmouseleave={supportsHover ? pstate.closeTooltip : undefined}
     onfocusin={pstate.openTooltip}
-    onfocusout={onFocusOut}
+    onfocusout={pstate.onFocusOut}
     data-popper-placement={pstate.computedPlacement}
     bind:this={contentElement}
 >
