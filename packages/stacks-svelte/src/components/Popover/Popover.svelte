@@ -214,12 +214,16 @@
     };
 
     const onFocusOut = (e: FocusEvent) => {
-        if (
-            tooltip ||
-            !pstate.visible ||
-            !pstate.closeOnFocusLeave ||
-            !dismissible
-        ) {
+        if (tooltip) {
+            // Starting a text selection can blur the trigger while the tooltip is pressed.
+            // Qualify :active so it also matches non-link elements in quirks mode.
+            if (!content?.matches(":scope:active")) {
+                closeTooltip();
+            }
+            return;
+        }
+
+        if (!pstate.visible || !pstate.closeOnFocusLeave || !dismissible) {
             return;
         }
 

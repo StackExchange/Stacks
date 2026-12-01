@@ -4,7 +4,7 @@ import sinon from "sinon";
 import { expect } from "@open-wc/testing";
 import { render, screen, waitFor } from "@testing-library/svelte";
 import userEvent from "@testing-library/user-event";
-import { setViewport } from "@web/test-runner-commands";
+import { resetMouse, sendMouse, setViewport } from "@web/test-runner-commands";
 import { createSvelteComponentsSnippet } from "../../../test-utils";
 
 import {
@@ -1860,6 +1860,53 @@ describe("Popover", () => {
             await tick();
             expect(screen.getByRole("tooltip")).to.exist;
             clock.restore();
+        });
+
+        it("keeps the tooltip open while selecting text after focusing its trigger", async () => {
+            const clock = sinon.useFakeTimers({
+                shouldAdvanceTime: true,
+                shouldClearNativeTimers: true,
+            });
+            const { container } = render(Popover, {
+                props: {
+                    ...defaultProps,
+                    tooltip: true,
+                    children: createSvelteComponentsSnippet([
+                        defaultChildren.reference,
+                        defaultChildren.content,
+                    ]),
+                },
+            });
+
+            // A focusable ancestor can receive focus as the drag begins.
+            container.tabIndex = -1;
+            await userEvent.tab();
+            await clock.runAllAsync();
+            await tick();
+            const text = screen.getByText("Popover Content");
+            const { left, right, top, height } = text.getBoundingClientRect();
+            const y = Math.round(top + height / 2);
+            try {
+                await sendMouse({
+                    type: "move",
+                    position: [Math.ceil(left), y],
+                });
+                await sendMouse({ type: "down" });
+                await clock.runAllAsync();
+                await tick();
+                expect(screen.getByRole("tooltip")).to.exist;
+
+                await sendMouse({
+                    type: "move",
+                    position: [Math.floor(right), y],
+                });
+                await sendMouse({ type: "up" });
+                expect(window.getSelection()?.toString()).to.equal(
+                    "Popover Content"
+                );
+            } finally {
+                await resetMouse();
+            }
         });
 
         it("keep the tooltip content visible when the user tab from the reference to a focusable element within the content", async () => {

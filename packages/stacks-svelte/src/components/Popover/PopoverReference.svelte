@@ -141,7 +141,7 @@
         window.addEventListener("click", clearOutsidePointer, true);
         ref.addEventListener("click", onClick);
         ref.addEventListener("focusin", openTooltipOnKeyboardFocus);
-        ref.addEventListener("focusout", pstate.closeTooltip);
+        ref.addEventListener("focusout", pstate.onFocusOut);
         ref.setAttribute("aria-describedby", `${pstate.id}-popover`);
         return () => {
             hoverMedia.removeEventListener("change", onHoverSupportChange);
@@ -153,7 +153,7 @@
             window.removeEventListener("click", clearOutsidePointer, true);
             ref.removeEventListener("click", onClick);
             ref.removeEventListener("focusin", openTooltipOnKeyboardFocus);
-            ref.removeEventListener("focusout", pstate.closeTooltip);
+            ref.removeEventListener("focusout", pstate.onFocusOut);
         };
     };
 
