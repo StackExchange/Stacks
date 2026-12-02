@@ -1,5 +1,11 @@
 # @stackoverflow/stacks-svelte
 
+## 1.1.1
+
+### Patch Changes
+
+- [#2495](https://github.com/StackExchange/Stacks/pull/2495) [`961f433`](https://github.com/StackExchange/Stacks/commit/961f433258630f3a9680c28ab8373f216b08a037) Thanks [@dancormier](https://github.com/dancormier)! - Keep a popover tooltip open when selecting and copying its text after focusing the trigger.
+
 ## 1.1.0
 
 ### Minor Changes
