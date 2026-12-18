@@ -4,6 +4,7 @@ description: Atomic classes for controlling the background properties of an elem
 ---
 
 <script lang="ts">
+    import { Notice } from '@stackoverflow/stacks-svelte';
     import ClassTable from '$components/ClassTable.svelte';
     import Example from '$components/Example.svelte';
     import type { ClassTableRow } from '$components/ClassTable.svelte';
@@ -126,6 +127,10 @@ Adding the `.bg-loading` class applies a shimmering gradient animation to a cont
         </div>
     </div>
 </Example>
+
+<Notice variant="info" role="note" class="mt16 mb32">
+    <p>Consider waiting 200 ms before showing a loading skeleton so quick loads can display content directly. Once shown, keep it visible for at least 500 ms to avoid a brief flash. Adjust the timing to suit your use case.</p>
+</Notice>
 
 ### Confetti
 
