@@ -301,6 +301,41 @@ Sometimes it's appropriate to confirm a user's action with some confetti. You ca
     </div>
 </div>
 
+### Multi-step modals
+
+Keep modal actions left aligned by default. Only align footer actions to the right when the modal guides someone through a series of steps; keep navigation buttons together.
+
+```html
+<div class="d-flex ai-center g8 s-modal--footer">
+    <span class="fc-black-400">Step 2 of 3</span>
+    <div class="d-flex g8 ml-auto">
+        <button class="s-btn s-btn__clear" type="button">Back</button>
+        <button class="s-btn" type="button">Continue</button>
+    </div>
+</div>
+```
+
+<div class="ba bc-black-225 bar-sm mb32 overflow-visible">
+    <div class="ps-relative d-flex jc-center hs3">
+        <aside class="s-modal ps-absolute z-base mn1" role="presentation"
+            aria-labelledby="modal-inline-steps-title"
+            aria-describedby="modal-inline-steps-description"
+            aria-hidden="false">
+            <div class="s-modal--dialog" role="document">
+                <h1 class="s-modal--header" id="modal-inline-steps-title">Example title</h1>
+                <p class="s-modal--body" id="modal-inline-steps-description">{lorem}</p>
+                <div class="d-flex ai-center g8 s-modal--footer">
+                    <span class="fc-black-400">Step 2 of 3</span>
+                    <div class="d-flex g8 ml-auto">
+                        <button class="s-btn s-btn__clear" type="button">Back</button>
+                        <button class="s-btn" type="button">Continue</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+
 ## Sizes
 
 Most modal dialogs look good by default, but may need some combination of `.ws[x]` or `.wmx[x]` classes applied to `.s-modal--dialog`. Additionally, the following class is available for modals:
